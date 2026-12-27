@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRGenerator – QR-Codes mit Logo und Design kostenlos erstellen</title>
+<meta name="description" content="Kostenloser QR-Code-Generator: QR-Codes mit Logo, Farbverlauf, eigenen Formen und Fehlerkorrektur direkt im Browser erstellen und als PNG, SVG oder PDF herunterladen. Ohne Anmeldung, ohne Upload, ohne Tracking.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#generator">Zum Generator springen</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="QRGenerator Startseite">
+      <img src="assets/img/icon.png" alt="" width="38" height="38">
+      <span>QR<span class="brand-accent">Generator</span></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#generator">Generator</a>
+      <a href="#design-card">Design</a>
+      <a href="#logo-card">Logo</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <button type="button" class="header-reset" id="reset-btn">Alles zurücksetzen</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Kostenlos · Ohne Anmeldung · Ohne Tracking</span>
+      <h1 class="sr-only">QRGenerator – QR-Codes kostenlos erstellen</h1>
+      <p class="lead">Erstelle QR-Codes mit Logo, Farbverlauf und eigenen Formen – direkt in deinem Browser. Deine Inhalte und Bilder bleiben auf deinem Gerät und werden nirgendwohin gesendet.</p>
+    </div>
+  </section>
+
+  <section class="section app-section" id="generator">
+    <div class="container app-grid">
+      <div class="controls">
+
+        <section class="card" id="content-card" aria-labelledby="content-title">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">1</span>
+            <div>
+              <h2 id="content-title">Inhalt</h2>
+              <p class="card-sub">Was soll im QR-Code stecken?</p>
+            </div>
+          </div>
+          <div class="type-chips" id="type-chips" role="group" aria-label="Inhaltstyp wählen"></div>
+          <div class="form-grid" id="dynamic-form"></div>
+        </section>
+
+        <section class="card" id="design-card" aria-labelledby="design-title">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">2</span>
+            <div>
+              <h2 id="design-title">Farben &amp; Stil</h2>
+              <p class="card-sub">Vorlage wählen oder alles selbst einstellen.</p>
+            </div>
+          </div>
+
+          <div class="field-label">Vorlage</div>
+          <div class="preset-row" id="presets" role="group" aria-label="Design-Vorlagen"></div>
+
+          <div class="design-grid">
+            <div class="field wide">
+              <span class="field-label">Vordergrund</span>
+              <div class="segmented" role="group" aria-label="Vordergrundstil">
+                <button type="button" class="seg-btn" data-fg-mode="single">Einfarbig</button>
+                <button type="button" class="seg-btn" data-fg-mode="gradient">Farbverlauf</button>
+              </div>
+            </div>
+
+            <label class="field" id="fg-single">
+              <span class="field-label">Vordergrundfarbe</span>
+              <input type="color" id="fg-color" value="#111827">
+            </label>
+
+            <div class="gradient-opts wide" id="fg-gradient" hidden>
+              <label class="field">
+                <span class="field-label">Farbe 1</span>
+                <input type="color" id="grad-from" value="#2563eb">
+              </label>
+              <label class="field">
+                <span class="field-label">Farbe 2</span>
+                <input type="color" id="grad-to" value="#7e22ce">
+              </label>
+              <label class="field">
+                <span class="field-label">Verlaufstyp</span>
+                <select id="grad-type">
+                  <option value="linear">Linear</option>
+                  <option value="radial">Radial</option>
+                </select>
+              </label>
+              <label class="field" id="grad-angle-wrap">
+                <span class="field-label">Winkel <b id="grad-angle-val">45°</b></span>
+                <input type="range" id="grad-angle" min="0" max="360" step="5" value="45">
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Hintergrundfarbe</span>
+              <input type="color" id="bg-color" value="#ffffff">
+            </label>
+
+            <div class="field">
+              <span class="field-label">Eckelemente</span>
+              <label class="check-row">
+                <input type="checkbox" id="eye-custom" checked>
+                <span>Eigene Farbe verwenden</span>
+              </label>
+            </div>
+
+            <label class="field" id="eye-color-wrap">
+              <span class="field-label">Farbe der Eckelemente</span>
+              <input type="color" id="eye-color" value="#0f766e">
+            </label>
+
+            <label class="field">
+              <span class="field-label">Körperform</span>
+              <select id="body-shape">
+                <option value="rounded" selected>Abgerundet</option>
+                <option value="square">Quadrate</option>
+                <option value="dots">Punkte</option>
+                <option value="diamond">Rauten</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Eckrahmen</span>
+              <select id="eye-frame">
+                <option value="rounded" selected>Abgerundet</option>
+                <option value="square">Quadrate</option>
+                <option value="circle">Kreis</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Eckpunkt</span>
+              <select id="eye-ball">
+                <option value="rounded" selected>Abgerundet</option>
+                <option value="square">Quadrate</option>
+                <option value="circle">Kreis</option>
+                <option value="diamond">Raute</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Fehlerkorrektur</span>
+              <select id="ecc">
+                <option value="L">L – 7 %</option>
+                <option value="M">M – 15 %</option>
+                <option value="Q">Q – 25 %</option>
+                <option value="H">H – 30 %</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" id="logo-card" aria-labelledby="logo-title">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">3</span>
+            <div>
+              <h2 id="logo-title">Logo</h2>
+              <p class="card-sub">Eigenes Logo in die Mitte setzen – optional.</p>
+            </div>
+          </div>
+
+          <label class="upload-zone" id="logo-drop" for="logo-file">
+            <span class="upload-icon" aria-hidden="true">+</span>
+            <span class="upload-title">Logo hier ablegen oder <u>Datei auswählen</u></span>
+            <span class="upload-sub">PNG, JPG, GIF oder SVG · max. 2 MB</span>
+            <input class="sr-only" type="file" id="logo-file" accept="image/png,image/jpeg,image/gif,image/svg+xml">
+          </label>
+          <p class="field-error" id="logo-error" hidden></p>
+
+          <div class="logo-current" id="logo-current" hidden>
+            <img id="logo-thumb" alt="Vorschau des gewählten Logos">
+            <div class="logo-current-info">
+              <strong id="logo-name"></strong>
+              <button type="button" class="link-btn" id="logo-remove">Logo entfernen</button>
+            </div>
+          </div>
+
+          <div class="logo-opts" id="logo-opts" hidden>
+            <label class="field">
+              <span class="field-label">Logogröße <b id="logo-size-val">22 %</b></span>
+              <input type="range" id="logo-size" min="12" max="32" step="1" value="22">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="logo-backing" checked>
+              <span>Hintergrund hinter dem Logo freistellen</span>
+            </label>
+          </div>
+
+          <p class="small warn" id="ecc-logo-hint" hidden>Mit Logo ist die Fehlerkorrektur Q oder H empfehlenswert.</p>
+          <p class="small hint">Das Logo verdeckt einen Teil des Codes. Prüfe den fertigen QR-Code mit einer Scanner-App, bevor du ihn druckst.</p>
+        </section>
+
+      </div>
+
+      <aside class="preview-col" aria-label="Vorschau und Download">
+        <div class="card preview-card">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">4</span>
+            <div>
+              <h2>Vorschau &amp; Download</h2>
+              <p class="card-sub" id="qr-meta">Kein QR-Code</p>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <div class="preview-frame" id="qr-preview" hidden></div>
+            <div class="preview-empty" id="preview-empty" hidden>
+              <div class="preview-empty-mark" aria-hidden="true">QR</div>
+              <p id="preview-empty-text">Bitte die Eingaben prüfen.</p>
+            </div>
+          </div>
+
+          <div class="contrast-box" id="contrast-box" data-level="good">
+            <span class="contrast-dot" aria-hidden="true"></span>
+            <span id="contrast-text">Kontrast wird geprüft …</span>
+          </div>
+          <p class="contrast-note" id="contrast-note" hidden></p>
+
+          <label class="field export-field">
+            <span class="field-label">Exportgröße</span>
+            <select id="export-size"></select>
+          </label>
+
+          <div class="download-grid">
+            <button type="button" class="btn btn-primary" id="download-png" title="Als PNG herunterladen">PNG</button>
+            <button type="button" class="btn" id="download-svg" title="Als SVG herunterladen">SVG</button>
+            <button type="button" class="btn" id="download-pdf" title="Als PDF herunterladen">PDF</button>
+          </div>
+          <p class="small hint">PNG und SVG übernehmen das gesamte Design inklusive Logo und Farbverlauf. PDF enthält den klassischen QR-Code in einfarbiger Darstellung.</p>
+          <p class="small hint save-hint">Einstellungen bleiben lokal in deinem Browser gespeichert.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt" id="fragen">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow">Häufige Fragen</span>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <details class="faq" open>
+        <summary>Sind meine Daten sicher?</summary>
+        <p>Ja. Die Generierung läuft vollständig in deinem Browser. Inhalte, Logo und Einstellungen werden nicht an einen Server gesendet. Damit deine Einstellungen beim nächsten Besuch erhalten bleiben, werden sie ausschließlich lokal in deinem Browser gespeichert. Über „Alles zurücksetzen“ kannst du sie jederzeit löschen.</p>
+      </details>
+      <details class="faq">
+        <summary>Welche Fehlerkorrektur soll ich wählen?</summary>
+        <p>Die Fehlerkorrektur bestimmt, wie viel vom Code beschädigt oder verdeckt sein darf, ohne dass er unlesbar wird: L etwa 7 %, M etwa 15 %, Q etwa 25 %, H etwa 30 %. Höhere Stufen erzeugen etwas dichtere Codes. Sobald du ein Logo hinzufügst, solltest du Q oder H wählen.</p>
+      </details>
+      <details class="faq">
+        <summary>Warum wird mein QR-Code mit Logo nicht erkannt?</summary>
+        <p>Meist liegt es am Kontrast, an einer zu niedrigen Fehlerkorrektur oder an einem zu großen Logo. Der Vordergrund sollte deutlich dunkler sein als der Hintergrund. Verkleinere das Logo, stelle die Fehlerkorrektur auf Q oder H und teste den Code mit einer Scanner-App in der Größe, in der er später verwendet wird.</p>
+      </details>
+      <details class="faq">
+        <summary>Sind die erzeugten QR-Codes dauerhaft gültig?</summary>
+        <p>Ja. Es handelt sich um statische QR-Codes: Die Inhalte stehen direkt im Code und laufen nicht ab. Dafür lassen sie sich nachträglich nicht mehr ändern. Prüfe deine Eingaben deshalb vor dem Druck oder der Veröffentlichung.</p>
+      </details>
+      <details class="faq">
+        <summary>Welche Dateiformate kann ich herunterladen?</summary>
+        <p>PNG für Web und Druck in bis zu 2048 Pixeln, SVG als verlustfreie Vektorgrafik für Programme wie Inkscape oder Adobe Illustrator sowie PDF für den klassischen QR-Code ohne Logo und ohne Farbverlauf.</p>
+      </details>
+      <details class="faq">
+        <summary>Welche Inhaltstypen werden unterstützt?</summary>
+        <p>URL, Text, E-Mail, Telefon, SMS, WLAN, vCard, MeCard, Ort, Event, Facebook, X beziehungsweise Twitter, YouTube und Bitcoin. Weitere Typen wie Datei-Uploads bräuchten einen Server und sind deshalb nicht enthalten.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/icon.png" alt="" width="30" height="30">
+      <span>QRGenerator</span>
+    </div>
+    <p>Alle QR-Codes werden lokal in deinem Browser erzeugt. Es werden keine Inhalte, Logos oder Einstellungen an einen Server übertragen.</p>
+    <p class="footer-small">© 2026 freundlicheGeste · QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">QRGenerator benötigt JavaScript, damit die QR-Codes direkt in deinem Browser erzeugt werden können.</div>
+</noscript>
+
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/payload.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

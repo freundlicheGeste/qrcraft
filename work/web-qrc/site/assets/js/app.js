@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'qrg-state-v1';
+  const STORAGE_KEY = 'qrc-state-v1';
+  const LEGACY_STORAGE_KEY = 'qrg-state-v1';
   const MAX_LOGO_BYTES = 2 * 1024 * 1024;
   const EXPORT_SIZES = [256, 512, 1024, 2048];
   const ALLOWED_LOGO_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/svg+xml'];
@@ -73,7 +74,7 @@
     const base = makeDefaultState();
     let parsed = null;
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) parsed = JSON.parse(raw);
     } catch (error) {
       parsed = null;
@@ -672,7 +673,10 @@
 
   function resetAll() {
     state = makeDefaultState();
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch (error) { /* ignore */ }
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch (error) { /* ignore */ }
     renderTypeChips();
     renderForm();
     renderPresets();

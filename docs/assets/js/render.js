@@ -256,18 +256,18 @@
     const total = matrix.total;
     const geom = logoGeometry(matrix, logo);
     const useGradient = design.fgMode === 'gradient';
-    const fgFill = useGradient ? 'url(#qrg-fg)' : design.fgColor;
+    const fgFill = useGradient ? 'url(#qrc-fg)' : design.fgColor;
     const eyeFill = design.eyeCustom ? design.eyeColor : fgFill;
 
     let defs = '';
     if (useGradient) {
       const gp = gradientPoints(design, total);
       if (gp.type === 'radial') {
-        defs = '<radialGradient id="qrg-fg" gradientUnits="userSpaceOnUse" cx="' + fmt(gp.cx) + '" cy="' + fmt(gp.cy) + '" r="' + fmt(gp.r) + '">' +
+        defs = '<radialGradient id="qrc-fg" gradientUnits="userSpaceOnUse" cx="' + fmt(gp.cx) + '" cy="' + fmt(gp.cy) + '" r="' + fmt(gp.r) + '">' +
           '<stop offset="0" stop-color="' + design.gradFrom + '"/>' +
           '<stop offset="1" stop-color="' + design.gradTo + '"/></radialGradient>';
       } else {
-        defs = '<linearGradient id="qrg-fg" gradientUnits="userSpaceOnUse" x1="' + fmt(gp.x1) + '" y1="' + fmt(gp.y1) + '" x2="' + fmt(gp.x2) + '" y2="' + fmt(gp.y2) + '">' +
+        defs = '<linearGradient id="qrc-fg" gradientUnits="userSpaceOnUse" x1="' + fmt(gp.x1) + '" y1="' + fmt(gp.y1) + '" x2="' + fmt(gp.x2) + '" y2="' + fmt(gp.y2) + '">' +
           '<stop offset="0" stop-color="' + design.gradFrom + '"/>' +
           '<stop offset="1" stop-color="' + design.gradTo + '"/></linearGradient>';
       }

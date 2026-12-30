@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-DOCS="$ROOT/docs"
-REPO="freundlicheGeste/qrgen"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$HERE/../.." && pwd)"
+DOCS="$PROJECT_DIR/docs"
+REPO="freundlicheGeste/qrcraft"
 
 if [ ! -f "$DOCS/index.html" ]; then
-  echo "docs/index.html fehlt – zuerst work/web-qrg/build-web.sh ausführen."
+  echo "docs/index.html fehlt – zuerst ./build-web.sh ausführen."
   exit 1
 fi
 
-echo "== QRGenerator veröffentlichen =="
+echo "== QRCraft veröffentlichen =="
 echo "Stand aus docs/: $(date -r "$DOCS/index.html" '+%d.%m.%Y %H:%M')"
 
-cd "$ROOT"
+cd "$PROJECT_DIR"
 if [ ! -d .git ]; then
   git init -q -b main
 fi
@@ -28,7 +29,7 @@ else
   if ! git config user.email >/dev/null 2>&1; then
     git config user.email "freundlicheGeste@users.noreply.github.com"
   fi
-  git commit -q -m "QRGenerator aktualisiert"
+  git commit -q -m "QRCraft aktualisiert"
 fi
 
 if ! gh repo view "$REPO" >/dev/null 2>&1; then
@@ -37,7 +38,7 @@ if ! gh repo view "$REPO" >/dev/null 2>&1; then
   if [ "$ACTIVE" = "$OWNER" ]; then
     echo "Repository $REPO wird angelegt."
     gh repo create "$REPO" --public \
-      --description "QRGenerator: QR-Code-Generator mit Logo und Design für den Browser" \
+      --description "QRCraft: QR-Codes mit Logo, Farben und eigenen Formen im Browser gestalten" \
       --source . --remote origin --push
   else
     echo "Das Repository $REPO ist nicht erreichbar."
@@ -62,4 +63,4 @@ else
     gh api -X POST "repos/$REPO/pages" --input - >/dev/null 2>&1 || true
 fi
 
-echo "Fertig: https://freundlichegeste.github.io/qrgen/"
+echo "Fertig: https://freundlichegeste.github.io/qrcraft/"

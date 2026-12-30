@@ -898,39 +898,33 @@ input[type="range"] {
 
 .site-footer {
   margin-top: 26px;
-  padding: 28px 0 40px;
+  padding: 22px 0 30px;
   border-top: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.62);
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .footer-inner {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+.footer-inner > span:first-child {
+  font-weight: 700;
+  color: var(--ink);
 }
 
-.footer-brand img {
-  border-radius: 8px;
+.site-footer a {
+  color: var(--brand-700);
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.site-footer p {
-  max-width: 640px;
-  margin: 8px auto 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.55;
-}
-
-.site-footer .footer-small {
-  margin-top: 6px;
-  color: #8b97a5;
-  font-size: 0.78rem;
+.site-footer a:hover {
+  text-decoration: underline;
 }
 
 /* Toast & noscript */

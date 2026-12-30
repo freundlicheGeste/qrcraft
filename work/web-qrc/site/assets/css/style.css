@@ -917,6 +917,12 @@ input[type="range"] {
   color: var(--ink);
 }
 
+.footer-note {
+  flex-basis: 100%;
+  color: #8b97a5;
+  font-size: 0.78rem;
+}
+
 .site-footer a {
   color: var(--brand-700);
   font-weight: 650;
